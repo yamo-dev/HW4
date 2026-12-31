@@ -41,20 +41,20 @@ public class StarfleetController {
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		if (form.name.isEmpty()) {
-			view.showError("A ship must have a name");
-			return;
-		}
-		Spaceship ship = ShipFactory.create(form);
-		if (!fleet.add(ship)) {
-			view.showError("The fleet already has a ship named");
-		}
+	if (form.name.isEmpty()) {
+		view.showError("A ship must have a name");  
+		return;
 	}
+	Spaceship ship = ShipFactory.create(form);
+	if (!fleet.add(ship)) {
+		view.showError("The fleet already has a ship named " + form.name);   
+	}
+}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
 		if (ship == null) {
-			view.showError("No ship was selected");
+			view.showError("No ship is selected");
 			return;
 		} else {
 			fleet.remove(ship);
