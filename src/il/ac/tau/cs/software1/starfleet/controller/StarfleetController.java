@@ -23,31 +23,47 @@ public class StarfleetController {
 		this.view = view;
 
 		fleet.addListener(() -> refresh());
-		// TODO (Question 14): set the three callbacks of the view
+		view.setCommissionCallback((form) -> commission(form));
+		view.setDecommissionCallback((ship) -> decommission(ship));
+		view.setReportCallback(() -> report());
 		refresh();
 	}
 
-	// Shows the current state of the fleet in the view: the ships, and the status line
+	// Shows the current state of the fleet in the view: the ships, and the status
+	// line
 	public void refresh() {
-	List<Spaceship> ships = fleet.getShips();
-	view.showShips(ships);
-	view.showStatus("Ships: " + ships.size()
-			+ " | Crew members: " + StarfleetManager.getTotalNumberOfFleetCrewMembers(ships)
-			+ " | Annual maintenance cost: " + StarfleetManager.getTotalMaintenanceCost(ships));
-}
+		List<Spaceship> ships = fleet.getShips();
+		view.showShips(ships);
+		view.showStatus("Ships: " + ships.size()
+				+ " | Crew members: " + StarfleetManager.getTotalNumberOfFleetCrewMembers(ships)
+				+ " | Annual maintenance cost: " + StarfleetManager.getTotalMaintenanceCost(ships));
+	}
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if (form.name.isEmpty()) {
+			view.showError("A ship must have a name");
+			return;
+		}
+		Spaceship ship = ShipFactory.create(form);
+		if (!fleet.add(ship)) {
+			view.showError("The fleet already has a ship named");
+		}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if (ship == null) {
+			view.showError("No ship was selected");
+			return;
+		} else {
+			fleet.remove(ship);
+		}
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(fleet.getShips());
+		view.showReport(report);
 	}
 }
