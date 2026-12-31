@@ -16,7 +16,8 @@ public class Fleet {
 	private List<Spaceship> ships = new ArrayList<>();
 
 	// TODO (Question 11): add a private field that holds the listeners of this fleet
-
+	private List<FleetListener> listeners = new ArrayList<>();
+	
 	// Adds the given ship to the fleet, unless the fleet already has a ship that is equal to it.
 	// Returns true if the ship was added.
 	public boolean add(Spaceship ship) {
@@ -44,11 +45,13 @@ public class Fleet {
 
 	// Adds a listener: from now on, it is called after every change of the fleet
 	public void addListener(FleetListener listener) {
-		// TODO (Question 11): implement
+		listeners.add(listener);
 	}
 
 	// Calls all the listeners of the fleet, in the order in which they were added
 	private void notifyListeners() {
-		// TODO (Question 11): implement
+		for (FleetListener listener : listeners) {
+			listener.fleetChanged();
+		}
 	}
 }
